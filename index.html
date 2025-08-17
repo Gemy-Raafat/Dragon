@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programming Dragon</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
+        
+        .dragon-glow {
+            filter: drop-shadow(0 0 20px #3b82f6);
+            animation: pulse-glow 3s ease-in-out infinite;
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { filter: drop-shadow(0 0 20px #3b82f6); }
+            50% { filter: drop-shadow(0 0 30px #60a5fa); }
+        }
+        
+        .code-rain {
+            position: absolute;
+            color: #10b981;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            opacity: 0.3;
+            animation: fall 8s linear infinite;
+        }
+        
+        @keyframes fall {
+            0% { transform: translateY(-100vh); opacity: 0; }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.3; }
+            100% { transform: translateY(100vh); opacity: 0; }
+        }
+        
+        .dragon-eye {
+            animation: blink 4s ease-in-out infinite;
+        }
+        
+        @keyframes blink {
+            0%, 90%, 100% { opacity: 1; }
+            95% { opacity: 0.3; }
+        }
+        
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .gradient-text {
+            background: linear-gradient(45deg, #3b82f6, #10b981, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient-shift 3s ease-in-out infinite;
+        }
+        
+        @keyframes gradient-shift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-gray-900 via-blue-900 to-purple-900 min-h-screen overflow-hidden relative">
+    <!-- Code Rain Background -->
+    <div class="code-rain" style="left: 10%; animation-delay: 0s;">console.log('Hello World');</div>
+    <div class="code-rain" style="left: 25%; animation-delay: 2s;">function dragonCode() {</div>
+    <div class="code-rain" style="left: 40%; animation-delay: 4s;">if (dragon.isAwesome) {</div>
+    <div class="code-rain" style="left: 55%; animation-delay: 1s;">return true;</div>
+    <div class="code-rain" style="left: 70%; animation-delay: 3s;">}</div>
+    <div class="code-rain" style="left: 85%; animation-delay: 5s;">const magic = 'code';</div>
+
+    <!-- Main Content -->
+    <div class="flex flex-col items-center justify-center min-h-screen relative z-10 px-4">
+        <!-- Title -->
+        <h1 class="text-5xl md:text-7xl font-black mb-4 text-center gradient-text" style="font-family: 'Orbitron', sans-serif;">
+            GAMAL EL MZAYIN
+        </h1>
+        <h2 class="text-2xl md:text-3xl font-bold mb-8 text-center text-blue-300">
+            Programming Dragon Developer 🐉
+        </h2>
+        
+        <!-- Dragon SVG -->
+        <div class="floating dragon-glow mb-8">
+            <svg width="300" height="200" viewBox="0 0 300 200" class="w-72 h-48 md:w-96 md:h-64">
+                <!-- Dragon Body -->
+                <ellipse cx="150" cy="120" rx="80" ry="40" fill="#1e40af" stroke="#3b82f6" stroke-width="3"/>
+                
+                <!-- Dragon Head -->
+                <ellipse cx="80" cy="80" rx="50" ry="35" fill="#2563eb" stroke="#60a5fa" stroke-width="2"/>
+                
+                <!-- Dragon Snout -->
+                <ellipse cx="40" cy="85" rx="25" ry="15" fill="#1d4ed8" stroke="#3b82f6" stroke-width="2"/>
+                
+                <!-- Dragon Eyes -->
+                <circle cx="65" cy="70" r="8" fill="#ef4444" class="dragon-eye"/>
+                <circle cx="85" cy="75" r="8" fill="#ef4444" class="dragon-eye"/>
+                <circle cx="65" cy="70" r="4" fill="#fbbf24"/>
+                <circle cx="85" cy="75" r="4" fill="#fbbf24"/>
+                
+                <!-- Dragon Wings -->
+                <path d="M120 60 Q180 20 220 60 Q200 100 160 90 Q140 70 120 60" fill="#3730a3" stroke="#6366f1" stroke-width="2"/>
+                <path d="M180 100 Q240 80 260 120 Q240 150 200 140 Q180 120 180 100" fill="#3730a3" stroke="#6366f1" stroke-width="2"/>
+                
+                <!-- Dragon Tail -->
+                <path d="M230 120 Q280 100 290 140 Q285 160 260 150 Q240 135 230 120" fill="#1e40af" stroke="#3b82f6" stroke-width="2"/>
+                
+                <!-- Dragon Legs -->
+                <ellipse cx="120" cy="150" rx="12" ry="20" fill="#1d4ed8"/>
+                <ellipse cx="180" cy="150" rx="12" ry="20" fill="#1d4ed8"/>
+                
+                <!-- Dragon Spikes -->
+                <polygon points="90,50 95,35 100,50" fill="#10b981"/>
+                <polygon points="105,45 110,30 115,45" fill="#10b981"/>
+                <polygon points="120,50 125,35 130,50" fill="#10b981"/>
+                
+                <!-- Code Symbols on Dragon -->
+                <text x="140" y="125" fill="#10b981" font-family="monospace" font-size="16" font-weight="bold">&lt;/&gt;</text>
+                <text x="70" y="100" fill="#fbbf24" font-family="monospace" font-size="12">{}</text>
+            </svg>
+        </div>
+        
+        <!-- Contact Info -->
+        <div class="bg-black bg-opacity-50 rounded-xl p-6 mb-8 max-w-md text-center">
+            <h3 class="text-xl font-bold text-white mb-4">📱 Contact Me</h3>
+            <a href="https://wa.me/201002350377" target="_blank" class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-lg transform hover:scale-105 transition-all duration-300 shadow-lg inline-block">
+                💬 WhatsApp: 01002350377
+            </a>
+        </div>
+
+        <!-- Skills Section -->
+        <div class="bg-black bg-opacity-50 rounded-xl p-6 mb-8 max-w-4xl">
+            <h3 class="text-2xl font-bold text-white mb-6 text-center">🛠️ My Programming Skills</h3>
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                <div class="bg-orange-600 text-white p-3 rounded-lg text-center font-bold">
+                    HTML 🌐
+                </div>
+                <div class="bg-blue-600 text-white p-3 rounded-lg text-center font-bold">
+                    CSS 🎨
+                </div>
+                <div class="bg-yellow-500 text-black p-3 rounded-lg text-center font-bold">
+                    JavaScript ⚡
+                </div>
+                <div class="bg-blue-800 text-white p-3 rounded-lg text-center font-bold">
+                    C++ 💻
+                </div>
+                <div class="bg-gray-700 text-white p-3 rounded-lg text-center font-bold">
+                    C Language 🔧
+                </div>
+                <div class="bg-red-600 text-white p-3 rounded-lg text-center font-bold">
+                    Java ☕
+                </div>
+            </div>
+        </div>
+
+        <!-- Skills Buttons -->
+        <div class="mb-6">
+            <h3 class="text-xl font-bold text-white mb-4 text-center">🛠️ Explore My Skills</h3>
+            <div class="flex flex-wrap gap-3 justify-center mb-6">
+                <button onclick="showHTML()" class="bg-orange-600 hover:bg-orange-700 text-white font-bold py-2 px-4 rounded-lg transform hover:scale-105 transition-all duration-300 shadow-lg">
+                    🌐 HTML
+                </button>
+                <button onclick="showCSS()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transform hover:scale-105 transition-all duration-300 shadow-lg">
+                    🎨 CSS
+                </button>
+                <button onclick="showJS()" class="bg-yellow-500 hover:bg-yellow-600 text-black font-bold py-2 px-4 rounded-lg transform hover:scale-105 transition-all duration-300 shadow-lg">
+                    ⚡ JavaScript
+                </button>
+                <button onclick="showCPP()" class="bg-blue-800 hover:bg-blue-900 text-white font-bold py-2 px-4 rounded-lg transform hover:scale-105 transition-all duration-300 shadow-lg">
+                    💻 C++
+                </button>
+                <button onclick="showC()" class="bg-gray-700 hover:bg-gray-800 text-white font-bold py-2 px-4 rounded-lg transform hover:scale-105 transition-all duration-300 shadow-lg">
+                    🔧 C Language
+                </button>
+                <button onclick="showJava()" class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded-lg transform hover:scale-105 transition-all duration-300 shadow-lg">
+                    ☕ Java
+                </button>
+            </div>
+        </div>
+
+        <!-- Skills Buttons -->
+        <div class="mb-6">
+            <h3 class="text-xl font-bold text-white mb-4 text-center">🛠️ Explore My Skills</h3>
+            <div class="flex flex-wrap gap-3 justify-center mb-6">
+                <button onclick="showHTML()" class="bg-orange-600 hover:bg-orange-700 text-white font-bold py-2 px-4 rounded-lg transform hover:scale-105 transition-all duration-300 shadow-lg">
+                    🌐 HTML
+                </button>
+                <button onclick="showCSS()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transform hover:scale-105 transition-all duration-300 shadow-lg">
+                    🎨 CSS
+                </button>
+                <button onclick="showJS()" class="bg-yellow-500 hover:bg-yellow-600 text-black font-bold py-2 px-4 rounded-lg transform hover:scale-105 transition-all duration-300 shadow-lg">
+                    ⚡ JavaScript
+                </button>
+                <button onclick="showCPP()" class="bg-blue-800 hover:bg-blue-900 text-white font-bold py-2 px-4 rounded-lg transform hover:scale-105 transition-all duration-300 shadow-lg">
+                    💻 C++
+                </button>
+                <button onclick="showC()" class="bg-gray-700 hover:bg-gray-800 text-white font-bold py-2 px-4 rounded-lg transform hover:scale-105 transition-all duration-300 shadow-lg">
+                    🔧 C Language
+                </button>
+                <button onclick="showJava()" class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded-lg transform hover:scale-105 transition-all duration-300 shadow-lg">
+                    ☕ Java
+                </button>
+            </div>
+        </div>
+
+        <!-- Interactive Buttons -->
+        <div class="flex flex-wrap gap-4 justify-center mb-8">
+            <button onclick="showAllSkills()" class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-lg transform hover:scale-105 transition-all duration-300 shadow-lg">
+                💡 All Skills
+            </button>
+            <button onclick="showProjects()" class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 px-6 rounded-lg transform hover:scale-105 transition-all duration-300 shadow-lg">
+                📂 GitHub Projects
+            </button>
+            <button onclick="contactMe()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg transform hover:scale-105 transition-all duration-300 shadow-lg">
+                📞 Contact Info
+            </button>
+        </div>
+        
+        <!-- Status Display -->
+        <div id="status" class="text-center text-xl font-bold text-white bg-black bg-opacity-50 rounded-lg p-4 min-h-[60px] flex items-center justify-center max-w-md">
+            Welcome to Gamal El Mzayin's Portfolio! 🐉
+        </div>
+        
+        <!-- Power Level -->
+        <div class="mt-6 text-center">
+            <p class="text-white mb-2 font-semibold">Programming Expertise Level:</p>
+            <div class="w-64 bg-gray-700 rounded-full h-4 mx-auto">
+                <div id="powerBar" class="bg-gradient-to-r from-green-400 to-blue-500 h-4 rounded-full transition-all duration-1000" style="width: 85%"></div>
+            </div>
+            <p id="powerText" class="text-white mt-2 font-bold">85% - Expert Developer! 💻</p>
+        </div>
+    </div>
+
+    <script>
+        let powerLevel = 85;
+        
+        function showHTML() {
+            const status = document.getElementById('status');
+            status.innerHTML = '🌐 HTML Expert: Building semantic, accessible web structures with modern HTML5 standards!';
+            status.className = 'text-center text-xl font-bold text-orange-400 bg-orange-900 bg-opacity-50 rounded-lg p-4 min-h-[60px] flex items-center justify-center max-w-md animate-pulse';
+            increasePower(8);
+            setTimeout(() => { resetStatus(); }, 4000);
+        }
+
+        function showCSS() {
+            const status = document.getElementById('status');
+            status.innerHTML = '🎨 CSS Master: Creating beautiful, responsive designs with animations and modern layouts!';
+            status.className = 'text-center text-xl font-bold text-blue-400 bg-blue-900 bg-opacity-50 rounded-lg p-4 min-h-[60px] flex items-center justify-center max-w-md animate-pulse';
+            increasePower(8);
+            setTimeout(() => { resetStatus(); }, 4000);
+        }
+
+        function showJS() {
+            const status = document.getElementById('status');
+            status.innerHTML = '⚡ JavaScript Wizard: Interactive web apps, DOM manipulation, and modern ES6+ features!';
+            status.className = 'text-center text-xl font-bold text-yellow-400 bg-yellow-900 bg-opacity-50 rounded-lg p-4 min-h-[60px] flex items-center justify-center max-w-md animate-pulse';
+            increasePower(10);
+            setTimeout(() => { resetStatus(); }, 4000);
+        }
+
+        function showCPP() {
+            const status = document.getElementById('status');
+            status.innerHTML = '💻 C++ Expert: High-performance applications, OOP, data structures, and algorithms!';
+            status.className = 'text-center text-xl font-bold text-blue-300 bg-blue-800 bg-opacity-50 rounded-lg p-4 min-h-[60px] flex items-center justify-center max-w-md animate-pulse';
+            increasePower(12);
+            setTimeout(() => { resetStatus(); }, 4000);
+        }
+
+        function showC() {
+            const status = document.getElementById('status');
+            status.innerHTML = '🔧 C Language Pro: System programming, memory management, and low-level optimization!';
+            status.className = 'text-center text-xl font-bold text-gray-300 bg-gray-800 bg-opacity-50 rounded-lg p-4 min-h-[60px] flex items-center justify-center max-w-md animate-pulse';
+            increasePower(10);
+            setTimeout(() => { resetStatus(); }, 4000);
+        }
+
+        function showJava() {
+            const status = document.getElementById('status');
+            status.innerHTML = '☕ Java Developer: Object-oriented programming, enterprise applications, and robust solutions!';
+            status.className = 'text-center text-xl font-bold text-red-400 bg-red-900 bg-opacity-50 rounded-lg p-4 min-h-[60px] flex items-center justify-center max-w-md animate-pulse';
+            increasePower(10);
+            setTimeout(() => { resetStatus(); }, 4000);
+        }
+
+        function showHTML() {
+            const status = document.getElementById('status');
+            status.innerHTML = '🌐 HTML Expert: Building semantic, accessible web structures with modern HTML5 standards!';
+            status.className = 'text-center text-xl font-bold text-orange-400 bg-orange-900 bg-opacity-50 rounded-lg p-4 min-h-[60px] flex items-center justify-center max-w-md animate-pulse';
+            increasePower(8);
+            setTimeout(() => { resetStatus(); }, 4000);
+        }
+
+        function showCSS() {
+            const status = document.getElementById('status');
+            status.innerHTML = '🎨 CSS Master: Creating beautiful, responsive designs with animations and modern layouts!';
+            status.className = 'text-center text-xl font-bold text-blue-400 bg-blue-900 bg-opacity-50 rounded-lg p-4 min-h-[60px] flex items-center justify-center max-w-md animate-pulse';
+            increasePower(8);
+            setTimeout(() => { resetStatus(); }, 4000);
+        }
+
+        function showJS() {
+            const status = document.getElementById('status');
+            status.innerHTML = '⚡ JavaScript Wizard: Interactive web apps, DOM manipulation, and modern ES6+ features!';
+            status.className = 'text-center text-xl font-bold text-yellow-400 bg-yellow-900 bg-opacity-50 rounded-lg p-4 min-h-[60px] flex items-center justify-center max-w-md animate-pulse';
+            increasePower(10);
+            setTimeout(() => { resetStatus(); }, 4000);
+        }
+
+        function showCPP() {
+            const status = document.getElementById('status');
+            status.innerHTML = '💻 C++ Expert: High-performance applications, OOP, data structures, and algorithms!';
+            status.className = 'text-center text-xl font-bold text-blue-300 bg-blue-800 bg-opacity-50 rounded-lg p-4 min-h-[60px] flex items-center justify-center max-w-md animate-pulse';
+            increasePower(12);
+            setTimeout(() => { resetStatus(); }, 4000);
+        }
+
+        function showC() {
+            const status = document.getElementById('status');
+            status.innerHTML = '🔧 C Language Pro: System programming, memory management, and low-level optimization!';
+            status.className = 'text-center text-xl font-bold text-gray-300 bg-gray-800 bg-opacity-50 rounded-lg p-4 min-h-[60px] flex items-center justify-center max-w-md animate-pulse';
+            increasePower(10);
+            setTimeout(() => { resetStatus(); }, 4000);
+        }
+
+        function showJava() {
+            const status = document.getElementById('status');
+            status.innerHTML = '☕ Java Developer: Object-oriented programming, enterprise applications, and robust solutions!';
+            status.className = 'text-center text-xl font-bold text-red-400 bg-red-900 bg-opacity-50 rounded-lg p-4 min-h-[60px] flex items-center justify-center max-w-md animate-pulse';
+            increasePower(10);
+            setTimeout(() => { resetStatus(); }, 4000);
+        }
+
+        function showAllSkills() {
+            const status = document.getElementById('status');
+            const skills = [
+                '💻 Expert in Web Development (HTML, CSS, JS)',
+                '🔧 System Programming with C & C++',
+                '☕ Object-Oriented Programming with Java',
+                '🌐 Full-Stack Web Development',
+                '🛠️ Problem Solving & Algorithm Design'
+            ];
+            
+            const randomSkill = skills[Math.floor(Math.random() * skills.length)];
+            status.innerHTML = randomSkill;
+            status.className = 'text-center text-xl font-bold text-green-400 bg-green-900 bg-opacity-50 rounded-lg p-4 min-h-[60px] flex items-center justify-center max-w-md animate-pulse';
+            
+            increasePower(10);
+            
+            setTimeout(() => {
+                resetStatus();
+            }, 4000);
+        }
+        
+        function showProjects() {
+            const status = document.getElementById('status');
+            const projects = [
+                '📂 Check out my GitHub for amazing projects!',
+                '🚀 Web applications built with modern tech',
+                '💡 Creative solutions to real-world problems',
+                '🎯 Clean, efficient, and scalable code',
+                '🌟 Always learning and building new things!'
+            ];
+            
+            const randomProject = projects[Math.floor(Math.random() * projects.length)];
+            status.innerHTML = randomProject;
+            status.className = 'text-center text-xl font-bold text-purple-400 bg-purple-900 bg-opacity-50 rounded-lg p-4 min-h-[60px] flex items-center justify-center max-w-md animate-pulse';
+            
+            increasePower(15);
+            
+            setTimeout(() => {
+                resetStatus();
+            }, 4000);
+        }
+        
+        function contactMe() {
+            const status = document.getElementById('status');
+            status.innerHTML = '📱 WhatsApp: 01002350377 - Let\'s build something amazing together! 🚀';
+            status.className = 'text-center text-xl font-bold text-blue-400 bg-blue-900 bg-opacity-50 rounded-lg p-4 min-h-[60px] flex items-center justify-center max-w-md animate-bounce';
+            
+            increasePower(5);
+            
+            setTimeout(() => {
+                resetStatus();
+            }, 4000);
+        }
+        
+        function increasePower(amount) {
+            powerLevel = Math.min(100, powerLevel + amount);
+            const powerBar = document.getElementById('powerBar');
+            const powerText = document.getElementById('powerText');
+            
+            powerBar.style.width = powerLevel + '%';
+            
+            if (powerLevel >= 95) {
+                powerText.innerHTML = powerLevel + '% - LEGENDARY PROGRAMMER! 🏆';
+                powerBar.className = 'bg-gradient-to-r from-yellow-400 to-red-500 h-4 rounded-full transition-all duration-1000';
+            } else if (powerLevel >= 85) {
+                powerText.innerHTML = powerLevel + '% - Expert Developer! 💻';
+                powerBar.className = 'bg-gradient-to-r from-green-400 to-blue-500 h-4 rounded-full transition-all duration-1000';
+            } else {
+                powerText.innerHTML = powerLevel + '% - Growing Skills! 📈';
+                powerBar.className = 'bg-gradient-to-r from-blue-400 to-green-500 h-4 rounded-full transition-all duration-1000';
+            }
+        }
+        
+        function resetStatus() {
+            const status = document.getElementById('status');
+            status.innerHTML = 'Welcome to Gamal El Mzayin\'s Portfolio! 🐉';
+            status.className = 'text-center text-xl font-bold text-white bg-black bg-opacity-50 rounded-lg p-4 min-h-[60px] flex items-center justify-center max-w-md';
+        }
+        
+        // Auto-generate more code rain
+        setInterval(() => {
+            const codeSnippets = [
+                'while(true) { code(); }',
+                'dragon.power++;',
+                'if(magic) return awesome;',
+                'const dragon = new Legend();',
+                'function fly() { soar(); }',
+                'let wisdom = experience * time;'
+            ];
+            
+            const rain = document.createElement('div');
+            rain.className = 'code-rain';
+            rain.textContent = codeSnippets[Math.floor(Math.random() * codeSnippets.length)];
+            rain.style.left = Math.random() * 90 + '%';
+            rain.style.animationDelay = '0s';
+            
+            document.body.appendChild(rain);
+            
+            setTimeout(() => {
+                rain.remove();
+            }, 8000);
+        }, 2000);
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'970a7cda122bf7ba',t:'MTc1NTQ0NzUxMC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
